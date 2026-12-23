@@ -493,7 +493,8 @@ $('f').addEventListener('submit',async ev=>{
   const id=editId||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const tbd=$('fTbd').checked,old=events.find(e=>e.id===editId);
   const doc={date:tbd?'':$('fDate').value,end:tbd||!$('fMulti').checked?'':$('fEnd').value,time:tbd||$('fMulti').checked?'':$('fTime').value||'',when:tbd?$('fWhen').value.trim():'',category:own==='pers'?(old?.personal?old.category||'기타':'기타'):$('fCat').value,targets:own!=='pers'&&$('fCat').value===cats.scope.cat?[...document.querySelectorAll('#fTgtO input:checked')].map(i=>i.value):[],personal:own==='pers',who:own==='team'?$('fWho').value.trim():own==='lead'?'팀장님':'나',title:$('fName').value.trim(),note:$('fNote').value.trim(),alerts:tbd?[]:ALERTS.map(a=>a[0]).filter(n=>$('a'+n).checked)};
-  try{await db.doc('events/'+id).set(doc);$('dlg').close()}catch(e){$('status').textContent='저장하지 못했습니다: '+e.message}
+  const F=$('f');if(F.dataset.busy)return;F.dataset.busy='1';editId=id;
+  try{await db.doc('events/'+id).set(doc);$('dlg').close()}catch(e){$('status').textContent='저장하지 못했습니다: '+e.message}finally{delete F.dataset.busy}
 });
 $('fDel').onclick=async()=>{
   if(!editId||!db)return;
