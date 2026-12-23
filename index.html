@@ -188,7 +188,7 @@ aside h2{font-size:22px;margin:0 0 8px;color:var(--head)}
   </div>
 </aside>
 </main>
-<footer class="foot">사용 문의는 달력 제작자의 블로그에 댓글로 남겨 주세요. <a href="https://blog.naver.com/pet_stone" target="_blank" rel="noopener noreferrer">https://blog.naver.com/pet_stone</a> · <a href="https://ton-petstone.github.io/office-calendar/guide.pdf" target="_blank" rel="noopener">사용 가이드</a> · Claude(Anthropic의 AI)로 만들었습니다.</footer>
+<footer class="foot">이 달력은 Claude(Anthropic의 AI)를 사용해 만들었습니다.<br>사용 문의는 달력 제작자의 블로그에 댓글로 남겨 주세요. <a href="https://blog.naver.com/pet_stone" target="_blank" rel="noopener noreferrer">https://blog.naver.com/pet_stone</a> · <a href="https://ton-petstone.github.io/office-calendar/guide.pdf" target="_blank" rel="noopener">사용 가이드</a></footer>
 
 <style>
 dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:96vh}
@@ -862,7 +862,7 @@ $('imgGo').onclick=async()=>{const H=window.htmlToImage;if(!H){$('imgN').textCon
   }catch(e){$('imgN').textContent='이미지를 만들지 못했어요: '+(e&&e.message||e)}
   finally{view=v0;draw();document.body.classList.remove('imgCap');scrollTo(sx,sy0);go.disabled=false;D.showModal()}};
 }
-{let evSnap=null,storeDirty=false;const _ss0=saveStore;saveStore=function(){if($('catDlg').open&&evSnap){storeDirty=true;return}_ss0()};
+{let evSnap=null,storeDirty=false;const _ss0=saveStore;saveStore=function(){if($('catDlg').open&&evSnap){storeDirty=true;return true}return _ss0()};
 const outClose=D=>{let dn=0;const out=ev=>{const r=D.getBoundingClientRect();return ev.target===D&&!(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)};
   D.addEventListener('pointerdown',ev=>{dn=out(ev)});D.addEventListener('click',ev=>{if(dn&&out(ev))D.close();dn=0})};
 outClose($('alDlg'));outClose($('catDlg'));
