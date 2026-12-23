@@ -126,7 +126,7 @@ h1{color:var(--head);margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;fo
 <div id="toast" aria-live="polite"></div>
 <div id="tools"><button class="ghost" id="alBtn">알림 설정</button><button class="ghost" id="catBtn">구분</button><button class="ghost" id="thBtn">색상·글꼴</button><button class="ghost" id="stkBtn">스티커</button><button class="ghost" id="autoBtn">자동 백업<i id="autoDot" hidden></i></button><button class="ghost" id="expBtn" title="일정을 파일로 저장">백업</button><button class="ghost" id="impBtn" title="백업 파일에서 불러오기">불러오기</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
 <header>
-  <div class="tl"><div><h1 id="appTitle" title="누르면 제목을 바꿀 수 있어요" style="cursor:pointer">업무 일정</h1><p id="status">불러오는 중…</p></div>
+  <div class="tl"><div><h1 id="appTitle" title="누르면 제목을 바꿀 수 있습니다" style="cursor:pointer">업무 일정</h1><p id="status">불러오는 중…</p></div>
   <button type="button" class="pol" id="cpol" title="사진 설정"><img id="cpolImg" alt="" width="86" height="86" hidden><span class="ph" id="cpolPh">＋<br>사진 넣기</span><span class="cap" id="cpolCap">오늘의 사진</span></button><button type="button" class="pol p2s" id="spol" hidden title="오늘의 캐릭터 설정"><img id="spolImg" alt="오늘의 캐릭터" width="86" height="86"><span class="cap">오늘의 캐릭터</span></button></div>
   <button class="add" id="addBtn">+ 일정 추가</button>
 </header>
@@ -221,11 +221,11 @@ legend{font-size:14px;color:var(--mute)}
 </style>
 <dialog id="catDlg"><div class="v2">
   <h2>구분 관리</h2>
-  <p class="note">이름과 색을 바꾸거나, 구분을 더하고 뺄 수 있어요. '휴가'는 휴가 목록·알림에 쓰여서 이름은 고정이에요(색은 바꿀 수 있어요).</p>
+  <p class="note">이름과 색을 바꾸거나, 구분을 더하고 뺄 수 있습니다. '휴가'는 휴가 목록·알림에 쓰여서 이름은 고정입니다(색은 바꿀 수 있습니다).</p>
   <div id="catList" class="clist"></div>
   <div><button type="button" class="toggle" id="catAdd">＋ 구분 추가</button></div>
   <h3 class="sub">선택 항목 (예: 작업 범위)</h3>
-  <p class="note">특정 구분을 고르면 일정 창에 나오는 선택지예요. 쓰지 않으려면 '적용할 구분'을 '사용 안 함'으로 두세요.</p>
+  <p class="note">특정 구분을 고르면 일정 창에 나오는 선택지입니다. 쓰지 않으려면 '적용할 구분'을 '사용 안 함'으로 두세요.</p>
   <div class="row2"><label>항목 이름<input id="scTitle" maxlength="12"></label><label>적용할 구분<select id="scCat"></select></label></div>
   <div id="scList" class="clist"></div>
   <div><button type="button" class="toggle" id="scAdd">＋ 선택지 추가</button></div>
@@ -233,7 +233,7 @@ legend{font-size:14px;color:var(--mute)}
 </div></dialog>
 <dialog id="autoDlg"><div class="v2">
   <h2>자동 백업</h2>
-  <p>백업 파일 위치를 한 번 정해 두면, 일정·사진·색상·알림 설정을 바꿀 때마다 그 파일에 자동으로 저장돼요. 브라우저 기록을 지워도 이 파일로 되살릴 수 있어요.</p>
+  <p>백업 파일 위치를 한 번 정해 두면, 일정·사진·색상·알림 설정을 바꿀 때마다 그 파일에 자동으로 저장됩니다. 브라우저 기록을 지워도 이 파일로 되살릴 수 있습니다.</p>
   <p class="note" id="autoState"></p>
   <div class="arow"><button type="button" class="toggle" id="autoPick">백업 파일 정하기</button><button type="button" class="toggle" id="autoAllow" hidden>이번에 저장 허용하기</button><button type="button" class="toggle" id="autoNow" hidden>지금 저장</button></div>
   <div class="acts"><button type="button" class="del" id="autoOff" hidden>자동 백업 끄기</button><button type="button" id="autoX">닫기</button></div>
@@ -243,24 +243,24 @@ legend{font-size:14px;color:var(--mute)}
   <div class="arow"><label class="chk"><input type="checkbox" id="alSum">아침 요약 받기</label><label class="tm">시각 <input type="time" id="alSumAt"></label></div>
   <fieldset><legend>시간 있는 업무 일정 · 미리 알림</legend><div class="mins" id="alWork"></div></fieldset>
   <fieldset><legend>시간 있는 내 휴가(조기퇴근 등) · 미리 알림</legend><div class="mins" id="alVac"></div></fieldset>
-  <div class="arow"><label class="chk"><input type="checkbox" id="alSound">알림음 켜기</label><span class="note">알림이 오면 탭 제목도 🔔로 깜빡여요.</span></div>
+  <div class="arow"><label class="chk"><input type="checkbox" id="alSound">알림음 켜기</label><span class="note">알림이 오면 탭 제목도 🔔로 깜빡입니다.</span></div>
   <div class="arow"><span id="alPerm" class="note"></span><button type="button" class="toggle" id="alPermBtn">바탕화면 알림 켜기</button></div>
-  <p class="note">알림은 이 달력 파일이 브라우저에 열려 있을 때만 와요. 탭은 닫지 말고 열어 두세요.</p>
+  <p class="note">알림은 이 달력 파일이 브라우저에 열려 있을 때만 옵니다. 탭은 닫지 말고 열어 두세요.</p>
   <div class="acts"><button type="button" id="alTest">시험 알림</button><button type="button" id="alX">닫기</button></div>
 </div></dialog>
 <dialog id="thDlg"><div class="v2">
-  <h2>제목·글꼴·색상 바꾸기<small>✥ 여기를 잡고 끌면 창이 움직여요</small></h2>
+  <h2>제목·글꼴·색상 바꾸기<small>✥ 여기를 잡고 끌면 창이 움직입니다</small></h2>
   <h3 class="fh">달력 제목</h3><div class="ttlrow"><input id="ttlIn" maxlength="20" placeholder="업무 일정" aria-label="달력 제목"><button type="button" id="ttlReset">기본값</button></div>
   <h3 class="fh">글꼴</h3><div class="fonts" id="fontList"></div>
   <h3 class="fh">색상 테마</h3><div class="seg thg" id="thGrp"></div><div class="pres" id="thPre"></div>
   <div class="cgrid" id="thGrid"></div>
-  <p class="note">바꾸면 화면에 미리 보여요. <b>적용</b>을 눌러야 저장되고, 닫기나 창 바깥을 누르면 원래대로 돌아가요.</p>
+  <p class="note">바꾸면 화면에 미리 보입니다. <b>적용</b>을 눌러야 저장되고, 닫기나 창 바깥을 누르면 원래대로 돌아갑니다.</p>
     <h3 class="fh">사진</h3><div class="phrow" id="phRow"></div>
   <div class="acts"><button type="button" class="del" id="thReset">기본 색으로</button><span style="flex:1"></span><button type="button" id="thX">닫기</button><button type="button" class="ok" id="thOk">적용</button></div>
 </div></dialog>
 <dialog id="picDlg"><div class="v2">
   <h2>오늘의 사진 설정</h2>
-  <div class="sungrow"><span><b>오늘의 사진</b><small>내가 넣은 사진을 제목 옆에 띄워 줘요.</small></span><button type="button" class="toggle" id="picTg"></button></div>
+  <div class="sungrow"><span><b>오늘의 사진</b><small>내가 넣은 사진을 제목 옆에 띄워 줍니다.</small></span><button type="button" class="toggle" id="picTg"></button></div>
   <div class="sungrow" style="display:none"><span><b>오늘의 캐릭터</b><small></small></span><button type="button" class="toggle" id="sungTg"></button></div>
   <label>사진 이름<input id="picCap" maxlength="20" placeholder="오늘의 고양이"></label>
   <label>바뀌는 방식<select id="picMode"><option value="daily">하루에 한 장씩 차례로</option><option value="random">열 때마다 무작위</option></select></label>
@@ -274,7 +274,7 @@ legend{font-size:14px;color:var(--mute)}
   <h2>스티커 붙이기</h2>
   <div class="seg" id="stkTab"><button type="button" data-t="e" class="on">이모지</button><button type="button" data-t="u">내 사진</button></div>
   <input id="stkQ" type="search" placeholder="이모지 검색 (예: 커피, 고양이, 축하, 퇴근)" aria-label="이모지 검색"><div id="stkGrid" class="sgrid"></div>
-  <div id="stkUp" hidden><label class="toggle upl">＋ 사진 올리기<input type="file" id="stkFile" accept="image/*" multiple hidden></label><p class="note" id="stkUpN">올린 사진은 이 브라우저에 저장되고, 백업 파일에도 함께 들어가요. 사진의 ×를 두 번 누르면 지워져요.</p></div>
+  <div id="stkUp" hidden><label class="toggle upl">＋ 사진 올리기<input type="file" id="stkFile" accept="image/*" multiple hidden></label><p class="note" id="stkUpN">올린 사진은 이 브라우저에 저장되고, 백업 파일에도 함께 들어갑니다. 사진의 ×를 두 번 누르면 지워집니다.</p></div>
   <div class="acts"><button type="button" id="stkX">닫기</button></div>
 </div></dialog>
 <dialog id="pick"><div class="v2"><h2 id="pickH"></h2><div id="pickL" style="display:grid;gap:6px"></div><div class="acts"><button type="button" id="pickAdd" hidden>+ 이 날 일정 추가</button><button type="button" id="pickX">닫기</button></div></div></dialog>
@@ -528,7 +528,7 @@ $('impFile').onchange=async()=>{const f=$('impFile').files[0];$('impFile').value
   if(j&&typeof j.font==='string'&&FONTS.some(f=>f[0]===j.font)){fontId=j.font;saveFont();applyFont()}
   if(j&&j.stkEmo&&typeof j.stkEmo==='object'){emoFav=(Array.isArray(j.stkEmo.fav)?j.stkEmo.fav:[]).filter(e=>EMON[e]).slice(0,40);emoRec=(Array.isArray(j.stkEmo.rec)?j.stkEmo.rec:[]).filter(e=>EMON[e]).slice(0,18);saveEmo()}
   if(j&&Array.isArray(j.stickers)){stickers=j.stickers.filter(k=>k&&(k.k==='e'||k.k==='u'||k.k==='m')&&typeof k.v==='string').map(k=>({id:String(k.id||'s'+Math.random().toString(36).slice(2)).slice(0,40),k:k.k,v:k.v.slice(0,40),x:+k.x||.5,y:+k.y||200,...(typeof k.a==='string'&&ANC.includes(k.a)?{a:k.a,dy:+k.dy||0,fx:+k.fx||0,ex:k.ex==='r'?'r':'l',dx:+k.dx||0}:{}),s:+k.s||32,L:Math.max(0,Math.min(3,k.L!=null?+k.L:(k.b?3:0)))||0,r:+k.r||0,...(/^\d{4}-\d\d$/.test(k.m||'')?{m:k.m}:{})}));saveStk();drawStk()}
-  toast('불러오기 완료',keep.length+'건을 불러왔어요.'+(pn?` 사진 ${pn}장도 불러왔어요.`:'')+' 같은 일정은 백업 내용으로 바뀌었어요.')}catch(e){toast('불러오기 실패',e.message)}};
+  toast('불러오기 완료',keep.length+'건을 불러왔습니다.'+(pn?` 사진 ${pn}장도 불러왔습니다.`:'')+' 같은 일정은 백업 내용으로 바뀌었습니다.')}catch(e){toast('불러오기 실패',e.message)}};
 /* 알림: 이 탭이 열려 있을 때만 동작 */
 function toast(t,b,lab,fn){const d=document.createElement('div');d.innerHTML='<button aria-label="닫기">×</button><b></b><span></span>';d.querySelector('b').textContent=t;d.querySelector('span').textContent=b;d.querySelector('button').onclick=()=>d.remove();if(lab){const a=document.createElement('button');a.className='act';a.textContent=lab;a.onclick=()=>{d.remove();fn()};d.appendChild(document.createElement('br'));d.appendChild(a)}$('toast').appendChild(d);setTimeout(()=>d.remove(),5*60*1000)}
 setTimeout(()=>{try{if(localStorage.getItem('ws-offline-mobnote'))return;if(!matchMedia('(max-width:600px),(pointer:coarse)').matches)return;localStorage.setItem('ws-offline-mobnote','1');toast('휴대폰에서 쓰실 때','일정은 이 기기에만 저장됩니다. PC에서 넣은 일정은 여기서 보이지 않습니다.\nPC에서 \'백업\'으로 받은 파일을 이 화면의 \'불러오기\'로 열면 옮겨집니다. 입력은 PC에서 하고 휴대폰은 보기용으로 쓰는 것을 추천합니다.')}catch(e){}},1200);
@@ -548,7 +548,7 @@ function alarmTick(){
       if(e.personal&&!(e.alerts||[]).includes(dd))continue;
       const ok=mine(e)?(e.alerts||[]).includes(dd):isLead(e)&&dd===0;if(!ok)continue;
       const d=parse(e.date);L.push([dd,`[${dd===0?'오늘':'D-'+dd}] ${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${e.time?' '+e.time:''} · ${e.personal?'개인':mine(e)?e.category:'팀장님'} · ${e.title}`])}
-    L.sort((a,b)=>a[0]-b[0]);notify(`오늘의 일정 알림 (${now.getMonth()+1}/${now.getDate()} ${WD[now.getDay()]})`,L.length?L.map(x=>x[1]).join('\n'):'오늘 알릴 일정이 없어요.')}
+    L.sort((a,b)=>a[0]-b[0]);notify(`오늘의 일정 알림 (${now.getMonth()+1}/${now.getDate()} ${WD[now.getDay()]})`,L.length?L.map(x=>x[1]).join('\n'):'오늘 알릴 일정이 없습니다.')}
   for(const e of events){if(!mine(e)||e.personal||!e.time||e.date!==t)continue;const[h,m]=e.time.split(':').map(Number),at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m);
     for(const b of(e.category==='휴가'?al.vac:al.work)){if(now>=new Date(at-b*6e4)&&now<at&&once(`pre|${e.id}|${t}|${e.time}|${b}`))notify(`${Math.max(1,Math.round((at-now)/6e4))}분 뒤: ${e.title}`,`${e.time} · ${e.category}`)}}
 }
@@ -559,8 +559,8 @@ function cleanAl(o){const m=a=>Array.isArray(a)?[...new Set(a.map(Number).filter
   return{sum:o.sum!==false,sumAt:/^\d\d:\d\d$/.test(o.sumAt||'')?o.sumAt:'09:00',work:o.work?m(o.work):[30,3],vac:o.vac?m(o.vac):[3],sound:!!o.sound}}
 try{al=cleanAl(JSON.parse(localStorage.getItem(AK)||'{}')||{})}catch(e){}
 function saveAl(){autoSoon();try{localStorage.setItem(AK,JSON.stringify(al))}catch(e){}}
-function permText(){try{if(!window.Notification)return['이 브라우저는 바탕화면 알림을 지원하지 않아요. 화면 안 알림만 떠요.',true];
-  const p=Notification.permission;return p==='granted'?['바탕화면(Windows) 알림: 켜짐',true]:p==='denied'?['바탕화면 알림이 차단돼 있어요. 주소창 왼쪽 아이콘에서 알림을 허용해 주세요.',true]:['바탕화면 알림: 꺼짐 · 화면 안 알림만 떠요.',false]}catch(e){return['바탕화면 알림을 쓸 수 없어요. 화면 안 알림만 떠요.',true]}}
+function permText(){try{if(!window.Notification)return['이 브라우저는 바탕화면 알림을 지원하지 않습니다. 화면 안 알림만 뜹니다.',true];
+  const p=Notification.permission;return p==='granted'?['바탕화면(Windows) 알림: 켜짐',true]:p==='denied'?['바탕화면 알림이 차단돼 있습니다. 주소창 왼쪽 아이콘에서 알림을 허용해 주세요.',true]:['바탕화면 알림: 꺼짐 · 화면 안 알림만 뜹니다.',false]}catch(e){return['바탕화면 알림을 쓸 수 없습니다. 화면 안 알림만 뜹니다.',true]}}
 function drawAl(){$('alSum').checked=al.sum;$('alSound').checked=!!al.sound;$('alSumAt').value=al.sumAt;$('alSumAt').disabled=!al.sum;
   const box=(id,arr)=>$(id).innerHTML=MINS.map(n=>`<label><input type="checkbox" value="${n}"${arr.includes(n)?' checked':''}>${n===60?'1시간':n+'분'} 전</label>`).join('');
   box('alWork',al.work);box('alVac',al.vac);const[t,h]=permText();$('alPerm').textContent=t;$('alPermBtn').hidden=h}
@@ -571,14 +571,14 @@ $('alSumAt').onchange=()=>{if(/^\d\d:\d\d$/.test($('alSumAt').value)){al.sumAt=$
 $('alWork').onchange=()=>{al.work=cleanAl({work:[...$('alWork').querySelectorAll('input:checked')].map(i=>i.value)}).work;saveAl()};
 $('alVac').onchange=()=>{al.vac=cleanAl({vac:[...$('alVac').querySelectorAll('input:checked')].map(i=>i.value)}).vac;saveAl()};
 $('alPermBtn').onclick=async()=>{let r='';try{r=await Notification.requestPermission()}catch(e){}drawAl();
-  if(r!=='granted')$('alPerm').textContent=(location.protocol==='file:'?'이 브라우저는 파일로 연 달력에서 Windows 알림을 막고 있어요. ':'Windows 알림이 허용되지 않았어요. ')+'대신 화면 알림, 탭 제목 깜빡임, 알림음으로 알려 드려요.'};
+  if(r!=='granted')$('alPerm').textContent=(location.protocol==='file:'?'이 브라우저는 파일로 연 달력에서 Windows 알림을 막고 있습니다. ':'Windows 알림이 허용되지 않았습니다. ')+'대신 화면 알림, 탭 제목 깜빡임, 알림음으로 알려 드립니다.'};
 $('alSound').onchange=()=>{al.sound=$('alSound').checked;saveAl();if(al.sound)beep()};
-$('alTest').onclick=()=>notify('시험 알림','이 알림이 보이면 잘 동작하는 거예요.');
+$('alTest').onclick=()=>notify('시험 알림','이 알림이 보이면 잘 동작하는 것입니다.');
 /* 오늘의 사진: 사용자가 고른 사진을 작게 줄여 이 브라우저에 저장 */
 const PK='ws-offline-pics';
 let pics={cap:'오늘의 사진',mode:'daily',list:[]};
 try{const j=JSON.parse(localStorage.getItem(PK)||'null');if(j&&Array.isArray(j.list))pics=Object.assign(pics,j)}catch(e){}
-function savePics(){autoSoon();try{localStorage.setItem(PK,JSON.stringify(pics));return true}catch(e){toast('저장 공간 부족','사진을 더 저장할 수 없어요. 몇 장을 지우고 다시 넣어 주세요.');return false}}
+function savePics(){autoSoon();try{localStorage.setItem(PK,JSON.stringify(pics));return true}catch(e){toast('저장 공간 부족','사진을 더 저장할 수 없습니다. 몇 장을 지우고 다시 넣어 주세요.');return false}}
 let picPick=null;
 function showPic(){
   $('cpolCap').textContent=pics.cap||'오늘의 사진';
@@ -590,9 +590,9 @@ function showPic(){
 function drawPicList(){
   $('picCap').value=pics.cap;$('picMode').value=pics.mode;
   $('picList').innerHTML=pics.list.map((u,i)=>`<div><img src="${u}" alt=""><button type="button" data-i="${i}" aria-label="이 사진 지우기">×</button></div>`).join('');
-  $('picInfo').textContent=pics.list.length?`사진 ${pics.list.length}장 · 사진은 이 브라우저에만 저장돼요.`:'아직 사진이 없어요. 사진을 추가해 주세요.';
+  $('picInfo').textContent=pics.list.length?`사진 ${pics.list.length}장 · 사진은 이 브라우저에만 저장됩니다.`:'아직 사진이 없습니다. 사진을 추가해 주세요.';
 }
-function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(r.error);r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('이미지를 읽을 수 없어요'));im.onload=()=>{
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(r.error);r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('이미지를 읽을 수 없습니다'));im.onload=()=>{
   const S=200,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(im.width,im.height);
   g.fillStyle='#fff';g.fillRect(0,0,S,S);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
   let u=c.toDataURL('image/webp',.8);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.82);res(u)};im.src=r.result};r.readAsDataURL(file)})}
@@ -601,11 +601,11 @@ $('picX').onclick=()=>$('picDlg').close();
 $('picAdd').onclick=()=>$('picFile').click();
 $('picFile').onchange=async()=>{const fs=[...$('picFile').files];$('picFile').value='';let ok=0;
   for(const f of fs){try{pics.list.push(await shrink(f));if(!savePics()){pics.list.pop();break}ok++}catch(e){}}
-  picPick=null;drawPicList();showPic();if(ok)toast('사진 추가',ok+'장을 넣었어요.')};
+  picPick=null;drawPicList();showPic();if(ok)toast('사진 추가',ok+'장을 넣었습니다.')};
 $('picList').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(!b)return;pics.list.splice(+b.dataset.i,1);savePics();picPick=null;drawPicList();showPic()});
 $('picCap').addEventListener('input',()=>{pics.cap=$('picCap').value.trim()||'오늘의 사진';savePics();showPic()});
 $('picMode').addEventListener('change',()=>{pics.mode=$('picMode').value;savePics();picPick=null;showPic()});
-$('picClear').onclick=()=>{if($('picClear').dataset.sure!=='1'){$('picClear').dataset.sure='1';$('picClear').textContent='한 번 더 누르면 모두 지워요';return}
+$('picClear').onclick=()=>{if($('picClear').dataset.sure!=='1'){$('picClear').dataset.sure='1';$('picClear').textContent='한 번 더 누르면 모두 지웁니다';return}
   pics.list=[];savePics();picPick=null;drawPicList();showPic();$('picClear').dataset.sure='';$('picClear').textContent='사진 모두 지우기'};
 $('picDlg').addEventListener('close',()=>{$('picClear').dataset.sure='';$('picClear').textContent='사진 모두 지우기'});
 /* 색상 바꾸기 */
@@ -643,22 +643,22 @@ function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('ws-offline
 async function kvGet(k){const d=await idb();return new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}
 async function kvSet(k,v){const d=await idb();return new Promise(r=>{const t=d.transaction('kv','readwrite');v===undefined?t.objectStore('kv').delete(k):t.objectStore('kv').put(v,k);t.oncomplete=()=>r(true);t.onerror=()=>r(false)})}
 function autoSoon(){if(!autoH||!autoOK)return;clearTimeout(autoT);autoT=setTimeout(autoWrite,1500)}
-async function autoWrite(){if(!autoH||!autoOK)return false;try{const w=await autoH.createWritable();await w.write(bakJSON());await w.close();markBak();autoUI();return true}catch(e){autoOK=false;autoUI();toast('자동 백업 실패','백업 파일에 저장하지 못했어요. 자동 백업 창에서 다시 정해 주세요.');return false}}
+async function autoWrite(){if(!autoH||!autoOK)return false;try{const w=await autoH.createWritable();await w.write(bakJSON());await w.close();markBak();autoUI();return true}catch(e){autoOK=false;autoUI();toast('자동 백업 실패','백업 파일에 저장하지 못했습니다. 자동 백업 창에서 다시 정해 주세요.');return false}}
 function autoUI(){
   let lb=0;try{lb=+localStorage.getItem('ws-offline-lastbak')||0}catch(e){}
   const when=lb?new Date(lb).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'아직 없음';
-  $('autoState').textContent=!FS?'이 브라우저에서는 자동 백업을 쓸 수 없어요(크롬·엣지에서 돼요). 백업 버튼으로 직접 받아 두세요.':
-    !autoH?'꺼져 있어요. 마지막 백업: '+when:autoOK?`켜짐 · 파일: ${autoH.name} · 마지막 저장: ${when}`:`파일: ${autoH.name} · 이번에 열었을 때 저장 허용이 필요해요. 마지막 저장: ${when}`;
+  $('autoState').textContent=!FS?'이 브라우저에서는 자동 백업을 쓸 수 없습니다(크롬·엣지에서 됩니다). 백업 버튼으로 직접 받아 두세요.':
+    !autoH?'꺼져 있습니다. 마지막 백업: '+when:autoOK?`켜짐 · 파일: ${autoH.name} · 마지막 저장: ${when}`:`파일: ${autoH.name} · 이번에 열었을 때 저장 허용이 필요합니다. 마지막 저장: ${when}`;
   $('autoPick').hidden=!FS;$('autoPick').textContent=autoH?'다른 파일로 바꾸기':'백업 파일 정하기';
   $('autoAllow').hidden=!(autoH&&!autoOK);$('autoNow').hidden=!(autoH&&autoOK);$('autoOff').hidden=!autoH;
   $('autoDot').hidden=!(FS&&autoH&&!autoOK);
 }
-async function autoAllow(){try{autoOK=(await autoH.requestPermission({mode:'readwrite'}))==='granted';if(autoOK)await autoWrite()}catch(e){autoOK=false}autoUI();if(autoOK)toast('자동 백업','다시 켜졌어요. 이제 바꿀 때마다 저장돼요.')}
+async function autoAllow(){try{autoOK=(await autoH.requestPermission({mode:'readwrite'}))==='granted';if(autoOK)await autoWrite()}catch(e){autoOK=false}autoUI();if(autoOK)toast('자동 백업','다시 켜졌습니다. 이제 바꿀 때마다 저장됩니다.')}
 $('autoBtn').onclick=()=>{autoUI();$('autoDlg').showModal()};
 $('autoX').onclick=()=>$('autoDlg').close();
-$('autoPick').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'업무일정-자동백업.json',types:[{description:'업무 일정 백업',accept:{'application/json':['.json']}}]});autoH=h;autoOK=true;await kvSet('autoH',h);if(await autoWrite())toast('자동 백업','켜졌어요. 이제 바꿀 때마다 '+h.name+' 파일에 저장돼요.')}catch(e){if(e&&e.name!=='AbortError')toast('자동 백업','파일을 정하지 못했어요: '+e.message)}autoUI()};
+$('autoPick').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'업무일정-자동백업.json',types:[{description:'업무 일정 백업',accept:{'application/json':['.json']}}]});autoH=h;autoOK=true;await kvSet('autoH',h);if(await autoWrite())toast('자동 백업','켜졌습니다. 이제 바꿀 때마다 '+h.name+' 파일에 저장됩니다.')}catch(e){if(e&&e.name!=='AbortError')toast('자동 백업','파일을 정하지 못했습니다: '+e.message)}autoUI()};
 $('autoAllow').onclick=autoAllow;
-$('autoNow').onclick=async()=>{if(await autoWrite())toast('자동 백업','지금 저장했어요.')};
+$('autoNow').onclick=async()=>{if(await autoWrite())toast('자동 백업','지금 저장했습니다.')};
 $('autoOff').onclick=async()=>{autoH=null;autoOK=false;await kvSet('autoH',undefined);autoUI()};
 async function autoInit(){
   if(FS){try{autoH=await kvGet('autoH')||null;if(autoH)autoOK=(await autoH.queryPermission({mode:'readwrite'}))==='granted'}catch(e){autoH=null}}
@@ -668,7 +668,7 @@ async function autoInit(){
   let lb=0;try{lb=+localStorage.getItem('ws-offline-lastbak')||0}catch(e){}
   const days=lb?Math.floor((Date.now()-lb)/864e5):null;
   if(events.length&&(days===null||days>=7)&&once('bakremind|'+ymd(new Date())))
-    toast('백업 알림',(days===null?'아직 백업한 적이 없어요.':`백업한 지 ${days}일 지났어요.`)+' 브라우저 기록을 지우면 일정이 사라질 수 있어요.',FS?'자동 백업 켜기':'지금 백업',()=>FS?$('autoBtn').click():$('expBtn').click());
+    toast('백업 알림',(days===null?'아직 백업한 적이 없습니다.':`백업한 지 ${days}일 지났습니다.`)+' 브라우저 기록을 지우면 일정이 사라질 수 있습니다.',FS?'자동 백업 켜기':'지금 백업',()=>FS?$('autoBtn').click():$('expBtn').click());
 }
 /* 구분 관리 */
 function saveCats(){autoSoon();try{localStorage.setItem(CK,JSON.stringify(cats))}catch(e){}}
@@ -693,13 +693,13 @@ $('catBtn').onclick=()=>{drawCatDlg();$('catDlg').showModal()};
 $('catX').onclick=()=>$('catDlg').close();
 $('catList').addEventListener('input',ev=>{const t=ev.target;if(t.type==='color'){cats.list[+t.dataset.i].color=t.value;catChanged()}});
 $('catList').addEventListener('change',ev=>{const t=ev.target;if(t.type!=='text')return;const i=+t.dataset.i,old=cats.list[i].name,n=t.value.trim().slice(0,10);
-  if(!n||names().some((x,k)=>x===n&&k!==i)){t.value=old;toast('구분 이름','비어 있거나 이미 있는 이름이에요.');return}
+  if(!n||names().some((x,k)=>x===n&&k!==i)){t.value=old;toast('구분 이름','비어 있거나 이미 있는 이름입니다.');return}
   if(n===old)return;cats.list[i].name=n;if(cats.scope.cat===old)cats.scope.cat=n;
   let ch=0;events.forEach(e=>{if(!e.personal&&e.category===old){e.category=n;ch++}});if(ch)saveStore();catChanged();drawCatDlg()});
 $('catList').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b||b.disabled)return;const i=+b.dataset.del,old=cats.list[i].name;
-  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='!';b.title='한 번 더 누르면 빼요. 이 구분의 일정은 다른 구분으로 옮겨져요.';return}
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='!';b.title='한 번 더 누르면 뺍니다. 이 구분의 일정은 다른 구분으로 옮겨집니다.';return}
   cats.list.splice(i,1);if(cats.scope.cat===old)cats.scope.cat='';const fb=cat('기타');let ch=0;events.forEach(e=>{if(!e.personal&&e.category===old){e.category=fb;ch++}});if(ch)saveStore();
-  catChanged();drawCatDlg();if(ch)toast('구분 빼기',`'${old}' 일정 ${ch}건을 '${fb}'(으)로 옮겼어요.`)});
+  catChanged();drawCatDlg();if(ch)toast('구분 빼기',`'${old}' 일정 ${ch}건을 '${fb}'(으)로 옮겼습니다.`)});
 $('catAdd').onclick=()=>{let n='새 구분',k=2;while(names().includes(n))n='새 구분 '+k++;cats.list.splice(Math.max(0,cats.list.length-1),0,{name:n,color:'#8a7f6f'});catChanged();drawCatDlg();const ins=$('catList').querySelectorAll('input[type=text]');const el=ins[Math.max(0,cats.list.length-2)];el&&el.select()};
 $('scTitle').addEventListener('change',()=>{cats.scope.title=$('scTitle').value.trim().slice(0,12)||'선택 항목';catChanged()});
 $('scCat').addEventListener('change',()=>{cats.scope.cat=$('scCat').value;catChanged()});
@@ -707,7 +707,7 @@ $('scList').addEventListener('change',ev=>{const t=ev.target;if(!t.dataset.o)ret
   if(!v){t.value=old;return}cats.scope.opts[i]=v;let ch=0;events.forEach(e=>{if(Array.isArray(e.targets)&&e.targets[0]===old){e.targets=[v];ch++}});if(ch)saveStore();catChanged()});
 $('scList').addEventListener('click',ev=>{const b=ev.target.closest('[data-odel]');if(!b)return;cats.scope.opts.splice(+b.dataset.odel,1);catChanged();drawCatDlg()});
 $('scAdd').onclick=()=>{if(TGL().length>=6)return;cats.scope.opts.push('새 선택지');catChanged();drawCatDlg();const ins=$('scList').querySelectorAll('input');ins[ins.length-1]&&ins[ins.length-1].select()};
-$('catReset').onclick=()=>{if($('catReset').dataset.sure!=='1'){$('catReset').dataset.sure='1';$('catReset').textContent='한 번 더 누르면 되돌려요';return}
+$('catReset').onclick=()=>{if($('catReset').dataset.sure!=='1'){$('catReset').dataset.sure='1';$('catReset').textContent='한 번 더 누르면 되돌립니다';return}
   cats=JSON.parse(JSON.stringify(CAT0));catChanged();drawCatDlg();$('catReset').dataset.sure='';$('catReset').textContent='처음 구분으로'};
 $('catDlg').addEventListener('close',()=>{$('catReset').dataset.sure='';$('catReset').textContent='처음 구분으로'});
 renderCats();
@@ -717,8 +717,8 @@ const SKK='ws-offline-stickers',SPK='ws-offline-stkpics';
 let stickers=[],stkPics=[],stkMode=false,stkTab='e',stkAt=null;
 try{const a=JSON.parse(localStorage.getItem(SKK)||'[]');if(Array.isArray(a))stickers=a}catch(e){}
 try{const a=JSON.parse(localStorage.getItem(SPK)||'[]');if(Array.isArray(a))stkPics=a}catch(e){}
-function saveStk(){autoSoon();try{localStorage.setItem(SKK,JSON.stringify(stickers))}catch(e){toast('저장 공간 부족','스티커를 저장하지 못했어요.')}}
-function saveStkPics(){autoSoon();try{localStorage.setItem(SPK,JSON.stringify(stkPics));return true}catch(e){toast('저장 공간 부족','사진을 더 저장할 수 없어요. 몇 장을 지우고 다시 넣어 주세요.');return false}}
+function saveStk(){autoSoon();try{localStorage.setItem(SKK,JSON.stringify(stickers))}catch(e){toast('저장 공간 부족','스티커를 저장하지 못했습니다.')}}
+function saveStkPics(){autoSoon();try{localStorage.setItem(SPK,JSON.stringify(stkPics));return true}catch(e){toast('저장 공간 부족','사진을 더 저장할 수 없습니다. 몇 장을 지우고 다시 넣어 주세요.');return false}}
 const picUrl=id=>(stkPics.find(x=>x.id===id)||{}).url||'';
 const W=()=>document.documentElement.clientWidth;
 function layMenu(k,d,btn,save){let m=$('layMenu');if(!m){m=document.createElement('div');m.id='layMenu';document.body.appendChild(m);
@@ -751,8 +751,8 @@ const EMON={"😀":"활짝 웃는 얼굴 grinning face 표정","😃":"눈을 �
 let emoFav=[],emoRec=[];
 const emoBtn=e=>`<button type="button" class="sp" data-k="e" data-v="${esc(e)}">${esc(e)}<i class="fv${emoFav.includes(e)?' on':''}" data-fv="${esc(e)}" title="${emoFav.includes(e)?'즐겨찾기에서 빼기':'즐겨찾기에 저장'}">${emoFav.includes(e)?'★':'☆'}</i></button>`;
 function emoHTML(){const q=$('stkQ').value.trim().toLowerCase().replace(/\s+/g,' ');
-  if(q){const ws=q.split(' ');const r=Object.keys(EMON).filter(e=>ws.every(w=>EMON[e].includes(w)));return r.length?r.map(emoBtn).join(''):'<p class="note" style="grid-column:1/-1">찾는 이모지가 없어요. 다른 말로 찾아보세요.</p>'}
-  let h=emoFav.length?'<h4 class="sgh">⭐ 즐겨찾기</h4>'+emoFav.map(emoBtn).join(''):'<p class="note" style="grid-column:1/-1;margin:0">이모지 오른쪽 위 ☆를 누르면 즐겨찾기에 저장돼요.</p>';
+  if(q){const ws=q.split(' ');const r=Object.keys(EMON).filter(e=>ws.every(w=>EMON[e].includes(w)));return r.length?r.map(emoBtn).join(''):'<p class="note" style="grid-column:1/-1">찾는 이모지가 없습니다. 다른 말로 찾아보세요.</p>'}
+  let h=emoFav.length?'<h4 class="sgh">⭐ 즐겨찾기</h4>'+emoFav.map(emoBtn).join(''):'<p class="note" style="grid-column:1/-1;margin:0">이모지 오른쪽 위 ☆를 누르면 즐겨찾기에 저장됩니다.</p>';
   if(emoRec.length)h+='<h4 class="sgh">🕘 최근 사용</h4>'+emoRec.map(emoBtn).join('');
   return h+EMOG.map(([n,l])=>`<h4 class="sgh">${n}</h4>`+l.map(emoBtn).join('')).join('')}
 function emoRedraw(){const G=$('stkGrid'),t=G.scrollTop;G.innerHTML=emoHTML();G.scrollTop=t}
@@ -819,7 +819,7 @@ H.addEventListener('pointerup',()=>{dg=null});H.addEventListener('pointercancel'
 }
 
 {const D=$('stkDlg'),H=D.querySelector('h2');let dx=0,dy=0,dg=null,dn=null;
-H.insertAdjacentHTML('beforeend','<small>✥ 여기를 잡고 끌면 창이 움직여요</small>');
+H.insertAdjacentHTML('beforeend','<small>✥ 여기를 잡고 끌면 창이 움직입니다</small>');
 const pos=()=>{dx=Math.min(Math.max(dx,0),Math.max(0,innerWidth-D.offsetWidth));dy=Math.min(Math.max(dy,0),innerHeight-120);D.style.left=dx+'px';D.style.top=dy+'px';D.style.maxHeight=Math.max(120,innerHeight-dy-8)+'px'};
 D.addEventListener('close',()=>{for(const k of['margin','left','top','maxHeight','overflow'])D.style[k]=''});
 H.addEventListener('pointerdown',ev=>{if(ev.button)return;if(!D.style.top){const r=D.getBoundingClientRect();dx=r.left;dy=r.top;D.style.margin='0';D.style.overflow='auto';pos()}dg={x:ev.clientX-dx,y:ev.clientY-dy};H.setPointerCapture(ev.pointerId);ev.preventDefault()});
@@ -836,18 +836,18 @@ const D=document.createElement('dialog');D.id='imgDlg';D.innerHTML=`<div class="
 <h3 class="fh">범위</h3><div class="seg" id="imgR"><button type="button" data-r="one" class="on">보고 있는 달</button><button type="button" data-r="rng">기간 선택</button></div>
 <div class="imgrng" id="imgRng" hidden><label>시작<input type="month" id="imgS"></label><span>~</span><label>끝<input type="month" id="imgE"></label></div>
 <h3 class="fh">담을 내용</h3><div class="seg" id="imgC"><button type="button" data-c="cal" class="on">달력만</button><button type="button" data-c="all">화면 전체</button></div>
-<p class="note" id="imgN">여러 달은 한 장의 이미지로 이어 붙여요. 스티커도 같이 들어가요.</p>
+<p class="note" id="imgN">여러 달은 한 장의 이미지로 이어 붙입니다. 스티커도 같이 들어갑니다.</p>
 <div id="imgOut" hidden><img id="imgPv" alt="만든 이미지 미리 보기"><p class="note">저장이 안 되면 위 그림을 마우스 오른쪽 버튼으로 눌러 '이미지를 다른 이름으로 저장'을 고르세요.</p></div>
 <div class="acts"><span style="flex:1"></span><button type="button" id="imgX">닫기</button><a id="imgDl" class="btnlike" hidden>내려받기</a><button type="button" class="ok" id="imgGo">이미지 만들기</button></div></div>`;document.body.appendChild(D);
 const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let R='one',C='cal',url=null;
 const seg=(id,f)=>$(id).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;for(const x of $(id).children)x.classList.toggle('on',x===b);f(b)});
 seg('imgR',b=>{R=b.dataset.r;$('imgRng').hidden=R!=='rng'});seg('imgC',b=>{C=b.dataset.c});
-B.onclick=()=>{if(typeof stkMode!=='undefined'&&stkMode)setStkMode(false);$('imgS').value=$('imgE').value=ym(view);$('imgOut').hidden=$('imgDl').hidden=true;$('imgN').textContent='여러 달은 한 장의 이미지로 이어 붙여요. 스티커도 같이 들어가요.';D.showModal()};
+B.onclick=()=>{if(typeof stkMode!=='undefined'&&stkMode)setStkMode(false);$('imgS').value=$('imgE').value=ym(view);$('imgOut').hidden=$('imgDl').hidden=true;$('imgN').textContent='여러 달은 한 장의 이미지로 이어 붙입니다. 스티커도 같이 들어갑니다.';D.showModal()};
 $('imgX').onclick=()=>D.close();
 D.addEventListener('click',ev=>{const r=D.getBoundingClientRect();if(ev.target===D&&!(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom))D.close()});
 const skip=n=>!(n.nodeType===1&&(n.tagName==='DIALOG'||['tools','stkBar','toast','layMenu'].includes(n.id)||n.classList&&n.classList.contains('foot')));
 const fr=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-$('imgGo').onclick=async()=>{const H=window.htmlToImage;if(!H){$('imgN').textContent='이미지 기능을 불러오지 못했어요.';return}
+$('imgGo').onclick=async()=>{const H=window.htmlToImage;if(!H){$('imgN').textContent='이미지 기능을 불러오지 못했습니다.';return}
   let ms=[];if(R==='one')ms=[new Date(view.getFullYear(),view.getMonth(),1)];else{const [sy,sm]=($('imgS').value||'').split('-').map(Number),[ey,em]=($('imgE').value||'').split('-').map(Number);if(!sy||!ey){$('imgN').textContent='시작과 끝 달을 골라 주세요.';return}
     let a=new Date(sy,sm-1,1),z=new Date(ey,em-1,1);if(a>z)[a,z]=[z,a];for(let d=new Date(a);d<=z&&ms.length<24;d=new Date(d.getFullYear(),d.getMonth()+1,1))ms.push(d)}
   const go=$('imgGo');go.disabled=true;const v0=new Date(view);const bg=getComputedStyle(document.body).backgroundColor!=='rgba(0, 0, 0, 0)'?getComputedStyle(document.body).backgroundColor:getComputedStyle(document.documentElement).backgroundColor;
@@ -864,8 +864,8 @@ $('imgGo').onclick=async()=>{const H=window.htmlToImage;if(!H){$('imgN').textCon
     let y=0;shots.forEach((s,i)=>{if(cols>1){g.drawImage(s,(i%cols)*(cw+gap),Math.floor(i/cols)*(ch+gap))}else{g.drawImage(s,0,y);y+=s.height}});
     const blob=await new Promise(r=>out.toBlob(r,'image/png'));if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
     const nm=(typeof appTitle==='string'?appTitle:'업무 일정').replace(/[\\/:*?"<>|]/g,'')+' '+(ms.length>1?ym(ms[0])+'~'+ym(ms[ms.length-1]):ym(ms[0]))+'.png';
-    $('imgPv').src=url;$('imgDl').href=url;$('imgDl').download=nm;$('imgOut').hidden=$('imgDl').hidden=false;$('imgN').textContent=`${ms.length}개월 · ${out.width}×${out.height}px 이미지를 만들었어요.`;
-  }catch(e){$('imgN').textContent='이미지를 만들지 못했어요: '+(e&&e.message||e)}
+    $('imgPv').src=url;$('imgDl').href=url;$('imgDl').download=nm;$('imgOut').hidden=$('imgDl').hidden=false;$('imgN').textContent=`${ms.length}개월 · ${out.width}×${out.height}px 이미지를 만들었습니다.`;
+  }catch(e){$('imgN').textContent='이미지를 만들지 못했습니다: '+(e&&e.message||e)}
   finally{view=v0;draw();document.body.classList.remove('imgCap');scrollTo(sx,sy0);go.disabled=false;D.showModal()}};
 }
 {let evSnap=null,storeDirty=false;const _ss0=saveStore;saveStore=function(){if($('catDlg').open&&evSnap){storeDirty=true;return true}return _ss0()};
@@ -892,12 +892,12 @@ $('fontList').addEventListener('click',ev=>{if(ev.target.closest('[data-more]'))
 const inp=document.createElement('input');inp.type='file';inp.accept='.ttf,.otf,.woff,.woff2,font/*';inp.hidden=true;document.body.appendChild(inp);
 $('fontList').addEventListener('click',async ev=>{const b=ev.target.closest('[data-uf]');if(!b)return;
   if(b.dataset.uf==='add')return inp.click();
-  if(!confirm(`'${uFont.n}' 글꼴 파일을 지울까요?`))return;try{await UF_DEL()}catch(e){}uFont=null;if(fontId==='user'){fontId='base';applyFont();saveFont()}drawFonts()});
+  if(!confirm(`'${uFont.n}' 글꼴 파일을 지우시겠습니까?`))return;try{await UF_DEL()}catch(e){}uFont=null;if(fontId==='user'){fontId='base';applyFont();saveFont()}drawFonts()});
 inp.addEventListener('change',async()=>{const f=inp.files[0];inp.value='';if(!f)return;
-  if(f.size>40*1024*1024)return alert('글꼴 파일이 너무 커요. 40MB 이하 파일을 골라 주세요.');
-  const buf=await f.arrayBuffer();try{await regUFont(buf.slice(0))}catch(e){return alert('글꼴 파일을 읽지 못했어요. .ttf, .otf, .woff, .woff2 파일인지 확인해 주세요.')}
+  if(f.size>40*1024*1024)return alert('글꼴 파일이 너무 큽니다. 40MB 이하 파일을 골라 주세요.');
+  const buf=await f.arrayBuffer();try{await regUFont(buf.slice(0))}catch(e){return alert('글꼴 파일을 읽지 못했습니다. .ttf, .otf, .woff, .woff2 파일인지 확인해 주세요.')}
   const n=f.name.replace(/\.[^.]+$/,'').slice(0,40);const ext=(f.name.split('.').pop()||'').toLowerCase();const mime=f.type||('font/'+(ext==='otf'?'otf':ext==='woff'?'woff':ext==='woff2'?'woff2':'ttf'));
-  try{uFont=await UF_SAVE(n,buf,mime)}catch(e){uFont={n,url:URL.createObjectURL(new Blob([buf],{type:mime}))};alert('글꼴은 지금 화면에만 적용돼요. 저장하지 못했어요: '+(e&&e.message||e))}
+  try{uFont=await UF_SAVE(n,buf,mime)}catch(e){uFont={n,url:URL.createObjectURL(new Blob([buf],{type:mime}))};alert('글꼴은 지금 화면에만 적용됩니다. 저장하지 못했습니다: '+(e&&e.message||e))}
   fontId='user';applyFont();saveFont();drawFonts()});
 }
 async function embedFonts(){const toData=async u=>{const b=await(await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
@@ -917,10 +917,10 @@ idbDo('get','userfont').then(async v=>{if(!v||!v.buf)return;try{await regUFont(v
   let s=null;try{s=localStorage.getItem(FTK)}catch(e){}if(s==='user'&&fontId==='base'){fontId='user'}applyFont();if($('thDlg').open)drawFonts()}).catch(()=>{});
 function drawStkGrid(){const G=$('stkGrid');$('stkUp').hidden=stkTab!=='u';$('stkQ').hidden=stkTab==='u';$('stkQ').placeholder=stkTab==='m'?'캐릭터 검색 (예: 커피, 귀가, 축하)':'이모지 검색 (예: 커피, 고양이, 축하, 퇴근)';
   if(stkTab==='e')G.innerHTML=emoHTML();
-  else if(stkTab==='m'){const q=$('stkQ').value.trim();const ix=SUNG.map((u,i)=>i).filter(i=>!q||SUNGN[i].includes(q));G.innerHTML=ix.length?ix.map(i=>`<button type="button" class="sp" data-k="m" data-v="${i}" title="${esc(SUNGN[i])}" aria-label="캐릭터 ${esc(SUNGN[i])}"><img src="${SUNG[i]}" alt=""></button>`).join(''):'<p class="note" style="grid-column:1/-1">찾는 캐릭터가 없어요.</p>'}
-  else G.innerHTML=stkPics.length?stkPics.map(p=>`<div class="sp" role="button" tabindex="0" data-k="u" data-v="${esc(p.id)}"><img src="${esc(p.url)}" alt=""><button type="button" class="ud" data-ud="${esc(p.id)}" aria-label="이 사진 지우기">×</button></div>`).join(''):'<p class="note" style="grid-column:1/-1">아직 올린 사진이 없어요.</p>'}
+  else if(stkTab==='m'){const q=$('stkQ').value.trim();const ix=SUNG.map((u,i)=>i).filter(i=>!q||SUNGN[i].includes(q));G.innerHTML=ix.length?ix.map(i=>`<button type="button" class="sp" data-k="m" data-v="${i}" title="${esc(SUNGN[i])}" aria-label="캐릭터 ${esc(SUNGN[i])}"><img src="${SUNG[i]}" alt=""></button>`).join(''):'<p class="note" style="grid-column:1/-1">찾는 캐릭터가 없습니다.</p>'}
+  else G.innerHTML=stkPics.length?stkPics.map(p=>`<div class="sp" role="button" tabindex="0" data-k="u" data-v="${esc(p.id)}"><img src="${esc(p.url)}" alt=""><button type="button" class="ud" data-ud="${esc(p.id)}" aria-label="이 사진 지우기">×</button></div>`).join(''):'<p class="note" style="grid-column:1/-1">아직 올린 사진이 없습니다.</p>'}
 $('stkGrid').addEventListener('click',ev=>{const u=ev.target.closest('[data-ud]');
-  if(u){ev.stopPropagation();if(u.dataset.sure!=='1'){u.dataset.sure='1';u.textContent='!';u.title='한 번 더 누르면 지워져요. 이 사진으로 붙인 스티커도 떼어져요.';return}
+  if(u){ev.stopPropagation();if(u.dataset.sure!=='1'){u.dataset.sure='1';u.textContent='!';u.title='한 번 더 누르면 지워집니다. 이 사진으로 붙인 스티커도 떼어집니다.';return}
     const id=u.dataset.ud;stkPics=stkPics.filter(x=>x.id!==id);stickers=stickers.filter(k=>!(k.k==='u'&&k.v===id));saveStkPics();saveStk();drawStk();drawStkGrid();return}
   const f=ev.target.closest('[data-fv]');if(f){ev.stopPropagation();const e=f.dataset.fv;emoFav=emoFav.includes(e)?emoFav.filter(x=>x!==e):[e,...emoFav].slice(0,40);saveEmo();emoRedraw();return}
   const b=ev.target.closest('.sp');if(!b)return;if(b.dataset.k==='e'){emoRec=[b.dataset.v,...emoRec.filter(x=>x!==b.dataset.v)].slice(0,18);saveEmo()}
@@ -929,7 +929,7 @@ $('stkGrid').addEventListener('click',ev=>{const u=ev.target.closest('[data-ud]'
   saveStk();drawStk();$('stkDlg').close()});
 async function shrinkStk(file){const bmp=await createImageBitmap(file);const m=900,sc=Math.min(1,m/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');return u}
-$('stkFile').addEventListener('change',async ev=>{const fs=[...ev.target.files];ev.target.value='';for(const f of fs){try{const url=await shrinkStk(f);stkPics.unshift({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),url});if(!saveStkPics()){stkPics.shift();break}}catch(e){toast('사진을 넣지 못했어요',String(e.message||e))}}drawStkGrid()});
+$('stkFile').addEventListener('change',async ev=>{const fs=[...ev.target.files];ev.target.value='';for(const f of fs){try{const url=await shrinkStk(f);stkPics.unshift({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),url});if(!saveStkPics()){stkPics.shift();break}}catch(e){toast('사진을 넣지 못했습니다',String(e.message||e))}}drawStkGrid()});
 document.addEventListener('pointerdown',ev=>{if(!stkMode)return;const d=ev.target.closest('.stk');if(!d)return;const k=stickers.find(x=>x.id===d.dataset.id);if(!k)return;
   if(ev.target.closest('.bk')){ev.preventDefault();ev.stopPropagation();layMenu(k,d,ev.target.closest('.bk'),()=>saveStk());return}
   if(ev.target.closest('.dx')){ev.preventDefault();stickers=stickers.filter(x=>x!==k);d.remove();saveStk();return}
