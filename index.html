@@ -738,7 +738,7 @@ function anchorize(k,px,py){let best=null,bs=Infinity;for(const s of ANC){const 
   const[s,r]=best;k.a=s;k.dy=Math.round(py-r.t);if(s==='#grid'){k.fx=Math.round((px-r.l)/r.w*10000)/10000;delete k.ex;delete k.dx}else{const rt=(px-r.l)>r.w/2;k.ex=rt?'r':'l';k.dx=Math.round(rt?r.l+r.w-px:px-r.l);delete k.fx}}
 function apos(k){const r=k.a&&arect(k.a);if(!r)return{x:(+k.x||0)*document.documentElement.clientWidth,y:+k.y||0};
   if(k.a==='#grid'||k.a==='.gwrap')return{x:r.l+(+k.fx||0)*r.w,y:r.t+(+k.dy||0)};return{x:k.ex==='r'?r.l+r.w-(+k.dx||0):r.l+(+k.dx||0),y:r.t+(+k.dy||0)}}
-function placeStk(d,k){const sz=Math.max(14,Math.min(400,+k.s||32));d.style.width=d.style.height=sz+'px';const em=d.querySelector('.em');if(em)em.style.fontSize=Math.round(sz*.86)+'px';
+function placeStk(d,k){const sz=Math.max(14,Math.min(1200,+k.s||32));d.style.width=d.style.height=sz+'px';const em=d.querySelector('.em');if(em)em.style.fontSize=Math.round(sz*.86)+'px';
   const P0=apos(k);d.style.left=P0.x+'px';d.style.top=P0.y+'px';d.style.transform=`translate(-50%,-50%) rotate(${+k.r||0}deg)`}
 function drawStk(){let P=$('stkP');if(!P){P=document.createElement('div');P.id='stkP';document.body.appendChild(P)}P.textContent='';
   let cv=0;const vm=(view.getFullYear()+'-'+String(view.getMonth()+1).padStart(2,'0'));for(const k of stickers){if(!/^\d{4}-\d\d$/.test(k.m||'')){k.m=ymd(new Date()).slice(0,7);cv=1}if(k.m!==vm)continue;if(k.k==='u'&&!picUrl(k.v)||k.k==='m'&&!SUNG[+k.v])continue;if(!k.a){const p0=apos(k);anchorize(k,p0.x,p0.y);cv=1}const d=stkEl(k);P.appendChild(d);placeStk(d,k)}if(cv)saveStk()}
@@ -927,14 +927,14 @@ $('stkGrid').addEventListener('click',ev=>{const u=ev.target.closest('[data-ud]'
   
   {const nk={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),k:b.dataset.k,v:b.dataset.v,s:b.dataset.k==='e'?30:44,r:0,m:(view.getFullYear()+'-'+String(view.getMonth()+1).padStart(2,'0'))};anchorize(nk,stkAt?stkAt.x:200,stkAt?stkAt.y:200);stickers.push(nk)}
   saveStk();drawStk();$('stkDlg').close()});
-async function shrinkStk(file){const bmp=await createImageBitmap(file);const m=400,sc=Math.min(1,m/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+async function shrinkStk(file){const bmp=await createImageBitmap(file);const m=900,sc=Math.min(1,m/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');return u}
 $('stkFile').addEventListener('change',async ev=>{const fs=[...ev.target.files];ev.target.value='';for(const f of fs){try{const url=await shrinkStk(f);stkPics.unshift({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),url});if(!saveStkPics()){stkPics.shift();break}}catch(e){toast('사진을 넣지 못했어요',String(e.message||e))}}drawStkGrid()});
 document.addEventListener('pointerdown',ev=>{if(!stkMode)return;const d=ev.target.closest('.stk');if(!d)return;const k=stickers.find(x=>x.id===d.dataset.id);if(!k)return;
   if(ev.target.closest('.bk')){ev.preventDefault();ev.stopPropagation();layMenu(k,d,ev.target.closest('.bk'),()=>saveStk());return}
   if(ev.target.closest('.dx')){ev.preventDefault();stickers=stickers.filter(x=>x!==k);d.remove();saveStk();return}
   ev.preventDefault();d.setPointerCapture(ev.pointerId);const rz=!!ev.target.closest('.rz'),sx=ev.clientX,sy=ev.clientY,s0=k.s,l0=parseFloat(d.style.left),t0=parseFloat(d.style.top);
-  const mv=e=>{if(rz){k.s=Math.max(14,Math.min(400,s0+Math.max(e.clientX-sx,e.clientY-sy)*1.4));placeStk(d,k)}else{d.style.left=(l0+e.clientX-sx)+'px';d.style.top=(t0+e.clientY-sy)+'px'}};
+  const mv=e=>{if(rz){k.s=Math.max(14,Math.min(1200,s0+Math.max(e.clientX-sx,e.clientY-sy)*1.4));placeStk(d,k)}else{d.style.left=(l0+e.clientX-sx)+'px';d.style.top=(t0+e.clientY-sy)+'px'}};
   const up=()=>{d.removeEventListener('pointermove',mv);d.removeEventListener('pointerup',up);d.removeEventListener('pointercancel',up);
     if(!rz){anchorize(k,parseFloat(d.style.left),parseFloat(d.style.top))}placeStk(d,k);saveStk()};
   d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up)});
