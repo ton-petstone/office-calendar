@@ -36,6 +36,8 @@ input:not([type=color]):not([type=checkbox]):not([type=radio]),select,textarea{c
 @media(max-width:600px){#tools{left:8px;right:8px;bottom:8px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools button{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:0 12px;font-size:14px;writing-mode:horizontal-tb}.bar{flex-wrap:wrap}.bar h2{order:-1;flex:1 0 100%!important;font-size:22px!important;white-space:nowrap}}
 @media(max-width:480px){.chip .ctm{display:none}}
 #fontList:not(.more) .fx{display:none!important}#fontList .fmore{border-style:dashed}
+body.stkOn .stk .ro{display:block;position:absolute;left:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid #fff;cursor:grab}.stk .ro{display:none}
+#layMenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
 </style>
 <style>
 .stk{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none;touch-action:none}
@@ -542,7 +544,7 @@ $('impFile').onchange=async()=>{const f=$('impFile').files[0];$('impFile').value
   if(j&&typeof j.title==='string'){appTitle=j.title.slice(0,20)||'업무 일정';saveTitle();showTitle()}
   if(j&&typeof j.font==='string'&&FONTS.some(f=>f[0]===j.font)){fontId=j.font;saveFont();applyFont()}
   if(j&&j.stkEmo&&typeof j.stkEmo==='object'){emoFav=(Array.isArray(j.stkEmo.fav)?j.stkEmo.fav:[]).filter(e=>EMON[e]).slice(0,40);emoRec=(Array.isArray(j.stkEmo.rec)?j.stkEmo.rec:[]).filter(e=>EMON[e]).slice(0,18);saveEmo()}
-  if(j&&Array.isArray(j.stickers)){stickers=j.stickers.filter(k=>k&&(k.k==='e'||k.k==='u'||k.k==='m')&&typeof k.v==='string').map(k=>({id:String(k.id||'s'+Math.random().toString(36).slice(2)).slice(0,40),k:k.k,v:k.v.slice(0,40),x:+k.x||.5,y:+k.y||200,...(typeof k.a==='string'&&ANC.includes(k.a)?{a:k.a,dy:+k.dy||0,fx:+k.fx||0,ex:k.ex==='r'?'r':'l',dx:+k.dx||0}:{}),s:+k.s||32,L:Math.max(0,Math.min(3,k.L!=null?+k.L:(k.b?3:0)))||0,r:+k.r||0,...(/^\d{4}-\d\d$/.test(k.m||'')?{m:k.m}:{})}));saveStk();drawStk()}
+  if(j&&Array.isArray(j.stickers)){stickers=j.stickers.filter(k=>k&&(k.k==='e'||k.k==='u'||k.k==='m')&&typeof k.v==='string').map(k=>({id:String(k.id||'s'+Math.random().toString(36).slice(2)).slice(0,40),k:k.k,v:k.v.slice(0,40),x:+k.x||.5,y:+k.y||200,...(typeof k.a==='string'&&ANC.includes(k.a)?{a:k.a,dy:+k.dy||0,fx:+k.fx||0,ex:k.ex==='r'?'r':'l',dx:+k.dx||0}:{}),s:+k.s||32,L:Math.max(0,Math.min(3,k.L!=null?+k.L:(k.b?3:0)))||0,r:+k.r||0,hf:k.hf?1:0,vf:k.vf?1:0,...(/^\d{4}-\d\d$/.test(k.m||'')?{m:k.m}:{})}));saveStk();drawStk()}
   toast('불러오기 완료',keep.length+'건을 불러왔습니다.'+(pn?` 사진 ${pn}장도 불러왔습니다.`:'')+' 같은 일정은 백업 내용으로 바뀌었습니다.')}catch(e){toast('불러오기 실패',e.message)}};
 /* 알림: 이 탭이 열려 있을 때만 동작 */
 function toast(t,b,lab,fn){const d=document.createElement('div');d.innerHTML='<button aria-label="닫기">×</button><b></b><span></span>';d.querySelector('b').textContent=t;d.querySelector('span').textContent=b;d.querySelector('button').onclick=()=>d.remove();if(lab){const a=document.createElement('button');a.className='act';a.textContent=lab;a.onclick=()=>{d.remove();fn()};d.appendChild(document.createElement('br'));d.appendChild(a)}$('toast').appendChild(d);setTimeout(()=>d.remove(),5*60*1000)}
@@ -744,7 +746,7 @@ function layMenu(k,d,btn,save){let m=$('layMenu');if(!m){m=document.createElemen
   m.onclick=ev=>{const b=ev.target.closest('[data-l]');if(!b)return;k.L=+b.dataset.l;k.b=0;m.hidden=true;const nd=stkEl(k);d.replaceWith(nd);placeStk(nd,k);save()}}
 function stkEl(k){const d=document.createElement('div');d.className='stk';d.dataset.id=k.id;
   if(k.k==='e'){const sp=document.createElement('span');sp.className='em';sp.textContent=k.v;d.appendChild(sp)}else{const im=document.createElement('img');im.alt='';im.src=k.k==='m'?(SUNG[+k.v]||''):picUrl(k.v);d.appendChild(im)}
-  const rz=document.createElement('i');rz.className='rz';const dx=document.createElement('button');dx.type='button';dx.className='dx';dx.textContent='×';dx.setAttribute('aria-label','스티커 떼기');const bk=document.createElement('button');bk.type='button';bk.className='bk';bk.textContent='▼';bk.title='앞뒤 순서 바꾸기';{const L=k.L!=null?+k.L:(k.b?3:0);if(L)d.classList.add('l'+L)}d.append(rz,dx,bk);return d}
+  const rz=document.createElement('i');rz.className='rz';const dx=document.createElement('button');dx.type='button';dx.className='dx';dx.textContent='×';dx.setAttribute('aria-label','스티커 떼기');const bk=document.createElement('button');bk.type='button';bk.className='bk';bk.textContent='▼';bk.title='앞뒤 순서·뒤집기';{const L=k.L!=null?+k.L:(k.b?3:0);if(L)d.classList.add('l'+L)}d.append(rz,dx,bk);return d}
 const ANC=['#grid','section.cal','aside > div:nth-of-type(1)','aside > div:nth-of-type(2)','header','main'];
 function arect(sel){const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();if(!r.width||!r.height)return null;return{l:r.left+scrollX,t:r.top+scrollY,w:r.width,h:r.height}}
 function anchorize(k,px,py){let best=null,bs=Infinity;for(const s of ANC){const r=arect(s);if(!r)continue;const ins=px>=r.l&&px<=r.l+r.w&&py>=r.t&&py<=r.t+r.h;
@@ -758,6 +760,19 @@ function placeStk(d,k){const sz=Math.max(14,Math.min(1200,+k.s||32));d.style.wid
 function drawStk(){let P=$('stkP');if(!P){P=document.createElement('div');P.id='stkP';document.body.appendChild(P)}P.textContent='';
   let cv=0;const vm=(view.getFullYear()+'-'+String(view.getMonth()+1).padStart(2,'0'));for(const k of stickers){if(!/^\d{4}-\d\d$/.test(k.m||'')){k.m=ymd(new Date()).slice(0,7);cv=1}if(k.m!==vm)continue;if(k.k==='u'&&!picUrl(k.v)||k.k==='m'&&!SUNG[+k.v])continue;if(!k.a){const p0=apos(k);anchorize(k,p0.x,p0.y);cv=1}const d=stkEl(k);P.appendChild(d);placeStk(d,k)}if(cv)saveStk()}
 const relayStk=()=>{for(const d of document.querySelectorAll('.stk')){const k=stickers.find(x=>x.id===d.dataset.id);if(k)placeStk(d,k)}};addEventListener('resize',relayStk);new ResizeObserver(relayStk).observe(document.body);
+
+/* 스티커 돌리기·뒤집기 */
+{const _ps=placeStk;placeStk=function(d,k){_ps(d,k);const c=d.querySelector(':scope>.em,:scope>img');if(c)c.style.transform=(k.hf||k.vf)?`scale(${k.hf?-1:1},${k.vf?-1:1})`:''};
+const _se=stkEl;stkEl=function(k){const d=_se(k);const ro=document.createElement('i');ro.className='ro';ro.title='끌어서 돌리기 (Shift를 누르면 15도씩)';d.append(ro);return d};
+const _lm=layMenu;layMenu=function(k,d,btn,save){_lm(k,d,btn,save);const m=$('layMenu');
+  m.insertAdjacentHTML('beforeend',`<hr><button type="button" data-f="h" class="${k.hf?'on':''}">좌우 반전</button><button type="button" data-f="v" class="${k.vf?'on':''}">상하 반전</button><button type="button" data-f="r"${+k.r?'':' disabled'}>회전 없애기</button>`);
+  const o=m.onclick;m.onclick=ev=>{const f=ev.target.closest('[data-f]');if(!f)return o&&o(ev);const t=f.dataset.f;if(t==='h')k.hf=k.hf?0:1;else if(t==='v')k.vf=k.vf?0:1;else k.r=0;m.hidden=true;placeStk(d,k);save()}};
+document.addEventListener('pointerdown',ev=>{if(!stkMode)return;const ro=ev.target.closest('.stk .ro');if(!ro)return;const d=ro.closest('.stk'),k=stickers.find(x=>x.id===d.dataset.id);if(!k)return;
+  ev.preventDefault();ev.stopPropagation();const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI,a0=ang(ev),r0=+k.r||0;
+  ro.setPointerCapture(ev.pointerId);
+  const mv=e=>{let v=r0+ang(e)-a0;v=((v%360)+540)%360-180;if(e.shiftKey)v=Math.round(v/15)*15;else{const n=Math.round(v/90)*90;if(Math.abs(v-n)<4)v=n}k.r=Math.round(v*10)/10;placeStk(d,k)};
+  const up=()=>{ro.removeEventListener('pointermove',mv);ro.removeEventListener('pointerup',up);ro.removeEventListener('pointercancel',up);saveStk()};
+  ro.addEventListener('pointermove',mv);ro.addEventListener('pointerup',up);ro.addEventListener('pointercancel',up)},true);}
 function setStkMode(on){stkMode=on;document.body.classList.toggle('stkOn',on);$('stkBar').hidden=!on;$('stkBtn').textContent=on?'스티커 완료':'스티커'}
 function openStk(){setStkMode(true);const g=$('grid').getBoundingClientRect();stkAt={x:scrollX+g.left+g.width/2+(Math.random()-.5)*80,y:scrollY+Math.max(g.top,0)+Math.min(g.height,innerHeight-Math.max(g.top,0))/2+(Math.random()-.5)*60};drawStkGrid();$('stkDlg').showModal()}
 $('stkBtn').onclick=()=>stkMode?setStkMode(false):openStk();$('stkAdd').onclick=openStk;$('stkDone').onclick=()=>setStkMode(false);$('stkX').onclick=()=>$('stkDlg').close();
