@@ -25,6 +25,9 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--pink);outline-offse
 section.cal::before,.cal,.item{border-color:var(--box,var(--line))!important}
 footer{padding-bottom:76px!important}
 input:not([type=color]):not([type=checkbox]):not([type=radio]),select,textarea{color:var(--fieldink,inherit)}input::placeholder,textarea::placeholder{color:var(--fieldink,inherit);opacity:.75}select option{color:#222;background:#fff}
+@media(max-width:600px){#tools{left:8px;right:8px;bottom:8px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools button{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:0 12px;font-size:14px;writing-mode:horizontal-tb}.bar{flex-wrap:wrap}.bar h2{order:-1;flex:1 0 100%!important;font-size:22px!important;white-space:nowrap}}
+@media(max-width:480px){.chip .ctm{display:none}}
+#fontList:not(.more) .fx{display:none!important}#fontList .fmore{border-style:dashed}
 </style>
 <style>
 .stk{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none;touch-action:none}
@@ -375,7 +378,7 @@ function dayList(s){
   const d=parse(s),l=events.filter(e=>onDay(e,s)).sort((a,b)=>(a.category==='휴가'?0:1)-(b.category==='휴가'?0:1)||(a.time||'').localeCompare(b.time||''));
   pickDate=s;
   $('pickH').textContent=`${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${HOL[s]?' · '+HOL[s]:''}`;
-  $('pickL').innerHTML=l.length?l.map(e=>`<button type="button" class="pi" data-id="${esc(e.id)}"><i style="background:${colOf(e)}"></i><span>${e.time&&e.date===s?esc(e.time)+' ':''}${e.personal?'[개인] ':mine(e)?'':esc(e.who)+' '}${esc(e.title)}${e.end&&e.end>e.date?' <small>('+esc(e.date.slice(5).replace('-','/'))+'~'+esc(e.end.slice(5).replace('-','/'))+')</small>':''}</span></button>`).join(''):'<p class="empty">이 날은 일정이 없습니다.</p>';
+  $('pickL').innerHTML=l.length?l.map(e=>`<button type="button" class="pi" data-id="${esc(e.id)}"><i style="background:${colOf(e)}"></i><span>${e.time&&e.date===s?'<span class="ctm">'+esc(e.time)+' </span>':''}${e.personal?'[개인] ':mine(e)?'':esc(e.who)+' '}${esc(e.title)}${e.end&&e.end>e.date?' <small>('+esc(e.date.slice(5).replace('-','/'))+'~'+esc(e.end.slice(5).replace('-','/'))+')</small>':''}</span></button>`).join(''):'<p class="empty">이 날은 일정이 없습니다.</p>';
   $('pickAdd').hidden=false;$('pick').showModal();
 }
 $('pickAdd').onclick=()=>{$('pick').close();open(null,pickDate)};
@@ -404,7 +407,7 @@ function drawCal(){
   for(let i=0;i<42;i++){
     const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=ymd(d);
     const evs=vis().filter(e=>onDay(e,s)&&!asDot(e)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-    h+=`<div class="day${d.getMonth()!==m?' other':''}${s===t?' today':''}${d.getDay()===0||HOL[s]?' off':d.getDay()===6?' sat':''}" data-date="${s}"><span class="d">${d.getDate()}${pdot(s)}</span>${evs.filter(e=>e.category==='휴가').map(e=>`<button class="chip c-${kind(e)}${e.date<s?' cont':''}" data-id="${esc(e.id)}" title="${esc(e.title)}${e.end&&e.end>e.date?' ('+esc(e.date.slice(5).replace('-','/'))+'~'+esc(e.end.slice(5).replace('-','/'))+')':''}">${e.date<s?'↳ ':''}${e.time&&e.date===s?esc(e.time)+' ':''}${mine(e)?'':esc(e.who)+' '}${esc(e.title)}</button>`).join('')}${HOL[s]?`<span class="hol" title="${HOL[s]}">${HOL[s]}</span>`:''}${evs.filter(e=>e.category!=='휴가').map(e=>`<button class="chip c-${kind(e)}${e.date<s?' cont':''}" data-id="${esc(e.id)}" title="${esc(e.title)}${e.end&&e.end>e.date?' ('+esc(e.date.slice(5).replace('-','/'))+'~'+esc(e.end.slice(5).replace('-','/'))+')':''}">${e.date<s?'↳ ':''}${e.time&&e.date===s?esc(e.time)+' ':''}${mine(e)?'':esc(e.who)+' '}${esc(e.title)}</button>`).join('')}</div>`;
+    h+=`<div class="day${d.getMonth()!==m?' other':''}${s===t?' today':''}${d.getDay()===0||HOL[s]?' off':d.getDay()===6?' sat':''}" data-date="${s}"><span class="d">${d.getDate()}${pdot(s)}</span>${evs.filter(e=>e.category==='휴가').map(e=>`<button class="chip c-${kind(e)}${e.date<s?' cont':''}" data-id="${esc(e.id)}" title="${esc(e.title)}${e.end&&e.end>e.date?' ('+esc(e.date.slice(5).replace('-','/'))+'~'+esc(e.end.slice(5).replace('-','/'))+')':''}">${e.date<s?'↳ ':''}${e.time&&e.date===s?'<span class="ctm">'+esc(e.time)+' </span>':''}${mine(e)?'':esc(e.who)+' '}${esc(e.title)}</button>`).join('')}${HOL[s]?`<span class="hol" title="${HOL[s]}">${HOL[s]}</span>`:''}${evs.filter(e=>e.category!=='휴가').map(e=>`<button class="chip c-${kind(e)}${e.date<s?' cont':''}" data-id="${esc(e.id)}" title="${esc(e.title)}${e.end&&e.end>e.date?' ('+esc(e.date.slice(5).replace('-','/'))+'~'+esc(e.end.slice(5).replace('-','/'))+')':''}">${e.date<s?'↳ ':''}${e.time&&e.date===s?'<span class="ctm">'+esc(e.time)+' </span>':''}${mine(e)?'':esc(e.who)+' '}${esc(e.title)}</button>`).join('')}</div>`;
     if(i===34&&new Date(start.getFullYear(),start.getMonth(),start.getDate()+35).getMonth()!==m)break;
   }
   $('grid').innerHTML=h;
@@ -528,6 +531,7 @@ $('impFile').onchange=async()=>{const f=$('impFile').files[0];$('impFile').value
   toast('불러오기 완료',keep.length+'건을 불러왔어요.'+(pn?` 사진 ${pn}장도 불러왔어요.`:'')+' 같은 일정은 백업 내용으로 바뀌었어요.')}catch(e){toast('불러오기 실패',e.message)}};
 /* 알림: 이 탭이 열려 있을 때만 동작 */
 function toast(t,b,lab,fn){const d=document.createElement('div');d.innerHTML='<button aria-label="닫기">×</button><b></b><span></span>';d.querySelector('b').textContent=t;d.querySelector('span').textContent=b;d.querySelector('button').onclick=()=>d.remove();if(lab){const a=document.createElement('button');a.className='act';a.textContent=lab;a.onclick=()=>{d.remove();fn()};d.appendChild(document.createElement('br'));d.appendChild(a)}$('toast').appendChild(d);setTimeout(()=>d.remove(),5*60*1000)}
+setTimeout(()=>{try{if(localStorage.getItem('ws-offline-mobnote'))return;if(!matchMedia('(max-width:600px),(pointer:coarse)').matches)return;localStorage.setItem('ws-offline-mobnote','1');toast('휴대폰에서 쓰실 때','일정은 이 기기에만 저장됩니다. PC에서 넣은 일정은 여기서 보이지 않습니다.\nPC에서 \'백업\'으로 받은 파일을 이 화면의 \'불러오기\'로 열면 옮겨집니다. 입력은 PC에서 하고 휴대폰은 보기용으로 쓰는 것을 추천합니다.')}catch(e){}},1200);
 let actx=null;addEventListener('pointerdown',()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}},true);
 function beep(){try{if(!actx)return false;const t0=actx.currentTime;[[880,0],[1175,.18]].forEach(([fq,dt])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(.0001,t0+dt);g.gain.exponentialRampToValueAtTime(.25,t0+dt+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+dt+.16);o.connect(g).connect(actx.destination);o.start(t0+dt);o.stop(t0+dt+.18)});return true}catch(e){return false}}
 let flashT=null,baseTitle=null;
@@ -883,6 +887,8 @@ async function regUFont(src){const ff=new FontFace('UserFont',typeof src==='stri
   st.textContent=`body,button,input,select,textarea,h1,h2,h3,.num{font-family:'UserFont',"Noto Sans KR",sans-serif!important}`;return}_af()};
 const _df=drawFonts;drawFonts=function(){_df();$('fontList').insertAdjacentHTML('beforeend',(uFont?`<button type="button" data-f="user" class="${fontId==='user'?'on':''}" style="font-family:'UserFont','Noto Sans KR',sans-serif"><b>내 글꼴 · ${esc(uFont.n)}</b><span>업무 일정 12345</span></button>`:'')+
   `<button type="button" class="ufadd" data-uf="add"><b>＋ ${uFont?'다른 글꼴 파일로 바꾸기':'내 글꼴 파일 넣기'}</b><span>.ttf .otf .woff .woff2</span></button>`+(uFont?`<button type="button" class="ufadd" data-uf="del"><b>내 글꼴 지우기</b><span>${esc(uFont.n)}</span></button>`:''))};
+let fMore=false;const _df2=drawFonts;drawFonts=function(){_df2();const L=$('fontList'),K=['base','nanumg',fontId];L.querySelectorAll('button').forEach(b=>{if(!(b.dataset.f&&K.includes(b.dataset.f)))b.classList.add('fx')});L.classList.toggle('more',fMore);L.insertAdjacentHTML('beforeend',`<button type="button" class="fmore" data-more="1" aria-expanded="${fMore}"><b>${fMore?'접기 ▲':'더보기 ▼'}</b><span>${fMore?'처음 두 가지만 보기':'글꼴 '+(FONTS.length-2)+'가지 더 · 내 글꼴 넣기'}</span></button>`)};
+$('fontList').addEventListener('click',ev=>{if(ev.target.closest('[data-more]')){fMore=!fMore;drawFonts()}});$('thDlg').addEventListener('close',()=>{fMore=false});
 const inp=document.createElement('input');inp.type='file';inp.accept='.ttf,.otf,.woff,.woff2,font/*';inp.hidden=true;document.body.appendChild(inp);
 $('fontList').addEventListener('click',async ev=>{const b=ev.target.closest('[data-uf]');if(!b)return;
   if(b.dataset.uf==='add')return inp.click();
