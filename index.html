@@ -256,6 +256,7 @@ legend{font-size:14px;color:var(--mute)}
   <div class="arow"><label class="chk"><input type="checkbox" id="alSum">아침 요약 받기</label><label class="tm">시각 <input type="time" id="alSumAt"></label></div>
   <fieldset><legend>시간 있는 업무 일정 · 미리 알림</legend><div class="mins" id="alWork"></div></fieldset>
   <fieldset><legend>시간 있는 내 휴가(조기퇴근 등) · 미리 알림</legend><div class="mins" id="alVac"></div></fieldset>
+  <p class="note">일정마다 다르게 하거나 개인 일정에도 알림을 받으려면 일정 창의 '팝업 알림'에서 '직접 설정'을 고르세요.</p>
   <div class="arow"><label class="chk"><input type="checkbox" id="alSound">알림음 켜기</label><span class="note">알림이 오면 탭 제목도 🔔로 깜빡입니다.</span></div>
   <div class="arow"><span id="alPerm" class="note"></span><button type="button" class="toggle" id="alPermBtn">바탕화면 알림 켜기</button></div>
   <p class="note">알림은 이 달력 파일이 브라우저에 열려 있을 때만 옵니다. 탭은 닫지 말고 열어 두세요.</p>
@@ -314,7 +315,13 @@ legend{font-size:14px;color:var(--mute)}
   </div>
   <fieldset id="fTgt" hidden><legend id="fTgtL">작업 범위</legend><div id="fTgtO" style="display:contents"></div></fieldset>
   <label>메모<textarea id="fNote" rows="1"></textarea></label>
-  <fieldset id="fAlerts"><legend>알림</legend></fieldset>
+  <fieldset id="fAlerts"><legend>아침 요약 알림</legend></fieldset>
+  <fieldset id="fPops"><legend>팝업 알림</legend>
+    <select id="fPopM" aria-label="팝업 알림 방식"><option value="def">기본</option><option value="set">직접 설정</option><option value="off">띄우지 않음</option></select>
+    <span class="note" id="fPopN"></span>
+    <div id="fPopB" hidden><div id="fPopL"></div><div class="popadd"><input type="time" id="fPopT" aria-label="팝업 시각"><button type="button" id="fPopAdd">＋ 시각 추가</button><select id="fPopR" aria-label="일정 시간 기준으로 추가"><option value="">일정 시간 기준…</option><option value="-0">정각</option><option value="-3">3분 전</option><option value="-5">5분 전</option><option value="-10">10분 전</option><option value="-30">30분 전</option><option value="-60">1시간 전</option><option value="-120">2시간 전</option></select></div></div>
+  </fieldset>
+  <style>#fPops{align-items:center}#fPopB{flex:1 0 100%;display:grid;gap:8px;padding:4px 0}#fPopL,.popadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#fPopL button,#fPopAdd{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}#fPopAdd{border-radius:8px}</style>
   <div class="acts"><button type="button" class="del" id="fDel">삭제</button><button type="button" id="fCancel">닫기</button><button class="save">저장</button></div>
 </form>
 </dialog>
@@ -474,7 +481,7 @@ function open(e,date){
   own=ownOf(e);$('fWho').value=own==='team'?e.who:'';ownUI();
   $('fCat').value=cat(e?.category||'기타');tgtUI();
   $('fName').value=e?.title||'';$('fNote').value=e?.note||'';
-  setAlerts(e?e.alerts||[]:defAlerts());
+  setAlerts(e?e.alerts||[]:defAlerts());popLoad(e);
   $('fDel').hidden=!e;
   $('dlg').showModal();
 }
@@ -483,9 +490,28 @@ $('fCat').addEventListener('change',tgtUI);
 function multiUI(){const m=$('fMulti').checked;$('fEndL').hidden=!m;$('fTimeL').hidden=m;$('fEnd').required=m;if(m){$('fEnd').min=$('fDate').value;if(!$('fEnd').value&&$('fDate').value){const d=parse($('fDate').value);d.setDate(d.getDate()+1);$('fEnd').value=ymd(d)}}}
 $('fMulti').addEventListener('change',multiUI);
 $('fDate').addEventListener('change',()=>{$('fEnd').min=$('fDate').value;if($('fEnd').value&&$('fEnd').value<$('fDate').value)$('fEnd').value=$('fDate').value});
-function tbdUI(){const t=$('fTbd').checked;$('fTbd2').checked=t;$('fDateRow').hidden=t;$('fWhenRow').hidden=!t;$('fDate').required=!t;$('fEnd').required=!t&&$('fMulti').checked;$('fAlerts').hidden=t}
+function tbdUI(){const t=$('fTbd').checked;$('fTbd2').checked=t;$('fDateRow').hidden=t;$('fWhenRow').hidden=!t;$('fDate').required=!t;$('fEnd').required=!t&&$('fMulti').checked;$('fAlerts').hidden=t;$('fPops').hidden=t}
 $('fTbd').addEventListener('change',tbdUI);
 $('fTbd2').addEventListener('change',()=>{$('fTbd').checked=$('fTbd2').checked;tbdUI()});
+/* 일정별 팝업 시각 (pops: 없음=기본, []=띄우지 않음, ['16:00','-30']=직접 설정. '-30'은 일정 시간 30분 전) */
+let popL=[];
+const popHM=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const popClean=a=>[...new Set(a.map(String))].filter(v=>popHM(v)||/^-\d{1,4}$/.test(v)).slice(0,20);
+const popTxt=v=>popHM(v)?v:v==='-0'?'정각':+v%60===0?(-v/60)+'시간 전':(-v)+'분 전';
+const minTxt=a=>a.map(n=>n===60?'1시간 전':n+'분 전').join('·');
+function popUI(){const m=$('fPopM').value,tm=!$('fMulti').checked&&!!$('fTime').value;$('fPopB').hidden=m!=='set';$('fPopR').hidden=!tm;
+  popL=[...new Set(popL)].sort((a,b)=>popHM(a)!==popHM(b)?(popHM(a)?-1:1):popHM(a)?a.localeCompare(b):+a-+b);
+  $('fPopL').innerHTML=popL.map(v=>`<button type="button" data-v="${esc(v)}" title="누르면 빼기" aria-label="${esc(popTxt(v))} 빼기">${esc(popTxt(v))} ×</button>`).join('');
+  const d=$('fCat').value==='휴가'?al.vac:al.work;
+  $('fPopN').textContent=m==='off'?'':m==='set'?(popL.length?'정한 시각에만 뜹니다.':'시각을 추가해 주세요.'):own!=='work'?'이 일정은 기본으로 팝업이 없습니다.':d.length?'시간이 있으면 '+minTxt(d):"'알림 설정'에서 미리 알림이 꺼져 있습니다."}
+function popLoad(e){popL=Array.isArray(e?.pops)?popClean(e.pops):[];$('fPopT').value='';$('fPopR').value='';$('fPopM').value=Array.isArray(e?.pops)?(popL.length?'set':'off'):'def';popUI()}
+function popAdd(){const v=$('fPopT').value;if(!popHM(v))return;popL.push(v);$('fPopT').value='';popUI()}
+function popVal(){const m=$('fPopM').value;if(m==='off')return[];if(m!=='set')return null;popAdd();const tm=!$('fMulti').checked&&!!$('fTime').value,l=popL.filter(v=>popHM(v)||tm);return l.length?l:null}
+$('fPopM').addEventListener('change',popUI);$('fPopAdd').onclick=popAdd;
+$('fPopT').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();popAdd()}});
+$('fPopR').addEventListener('change',()=>{if($('fPopR').value)popL.push($('fPopR').value);$('fPopR').value='';popUI()});
+$('fPopL').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;popL=popL.filter(v=>v!==b.dataset.v);popUI()});
+for(const i of['fTime','fMulti','fCat'])$(i).addEventListener('change',popUI);$('fOwn').addEventListener('click',()=>setTimeout(popUI));
 function setAlerts(a){ALERTS.forEach(([n])=>$('a'+n).checked=a.includes(n))}
 $('fCat').addEventListener('change',()=>{if(!editId)setAlerts(defAlerts())});
 $('fOwn').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;own=b.dataset.o;ownUI();if(!editId)setAlerts(defAlerts());if(own==='team')$('fWho').focus()});
@@ -514,7 +540,7 @@ $('f').addEventListener('submit',async ev=>{
   const id=editId||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const tbd=$('fTbd').checked,old=events.find(e=>e.id===editId);
   const doc={date:tbd?'':$('fDate').value,end:tbd||!$('fMulti').checked?'':$('fEnd').value,time:tbd||$('fMulti').checked?'':$('fTime').value||'',when:tbd?$('fWhen').value.trim():'',category:own==='pers'?(old?.personal?old.category||'기타':'기타'):$('fCat').value,targets:own!=='pers'&&$('fCat').value===cats.scope.cat?[...document.querySelectorAll('#fTgtO input:checked')].map(i=>i.value):[],personal:own==='pers',who:own==='team'?$('fWho').value.trim():own==='lead'?'팀장님':'나',title:$('fName').value.trim(),note:$('fNote').value.trim(),alerts:tbd?[]:ALERTS.map(a=>a[0]).filter(n=>$('a'+n).checked)};
-  const F=$('f');if(F.dataset.busy)return;F.dataset.busy='1';editId=id;
+  const F=$('f');if(F.dataset.busy)return;const pv=tbd?null:popVal();if(pv)doc.pops=pv;F.dataset.busy='1';editId=id;
   try{await db.doc('events/'+id).set(doc);$('dlg').close()}catch(e){$('status').textContent='저장하지 못했습니다: '+e.message}finally{delete F.dataset.busy}
 });
 $('fDel').onclick=async()=>{
@@ -535,7 +561,7 @@ const markBak=()=>{try{localStorage.setItem('ws-offline-lastbak',String(Date.now
 $('expBtn').onclick=()=>{markBak();const b=new Blob([bakJSON()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='업무일정-백업-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('impBtn').onclick=()=>$('impFile').click();
 $('impFile').onchange=async()=>{const f=$('impFile').files[0];$('impFile').value='';if(!f)return;try{const j=JSON.parse(await f.text()),l=Array.isArray(j)?j:j.events;if(!Array.isArray(l))throw new Error('형식이 맞지 않습니다');
-  const keep=l.filter(e=>e&&typeof e.id==='string'&&typeof e.title==='string').map(e=>({id:e.id,date:String(e.date||''),end:String(e.end||''),time:String(e.time||''),when:String(e.when||''),category:String(e.category||'기타'),targets:Array.isArray(e.targets)?e.targets.map(String).slice(0,1):[],personal:!!e.personal,who:String(e.who||'나'),title:e.title,note:String(e.note||''),alerts:Array.isArray(e.alerts)?e.alerts.map(Number).filter(n=>[30,7,3,1,0].includes(n)):[]}));
+  const keep=l.filter(e=>e&&typeof e.id==='string'&&typeof e.title==='string').map(e=>({id:e.id,date:String(e.date||''),end:String(e.end||''),time:String(e.time||''),when:String(e.when||''),category:String(e.category||'기타'),targets:Array.isArray(e.targets)?e.targets.map(String).slice(0,1):[],personal:!!e.personal,who:String(e.who||'나'),title:e.title,note:String(e.note||''),alerts:Array.isArray(e.alerts)?e.alerts.map(Number).filter(n=>[30,7,3,1,0].includes(n)):[],...(Array.isArray(e.pops)?{pops:popClean(e.pops)}:{})}));
   const m=new Map(events.map(e=>[e.id,e]));keep.forEach(e=>m.set(e.id,e));events=[...m.values()];saveStore();draw();if(j&&j.cats&&typeof j.cats==='object'){cats=cleanCats(j.cats);saveCats();renderCats()}
   if(j&&j.alarm&&typeof j.alarm==='object'){al=cleanAl(j.alarm);saveAl()}if(j&&typeof j.leadName==='string')setLead(j.leadName);
   let pn=0;if(j&&j.theme&&typeof j.theme==='object'){theme={};for(const k of [...TH.map(x=>x[1]),...EXTRA])if(okHex(j.theme[k]))theme[k]=j.theme[k];applyTheme();saveTheme()}
@@ -566,7 +592,11 @@ function alarmTick(){
       const ok=mine(e)?(e.alerts||[]).includes(dd):isLead(e)&&dd===0;if(!ok)continue;
       const d=parse(e.date);L.push([dd,`[${dd===0?'오늘':'D-'+dd}] ${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${e.time?' '+e.time:''} · ${e.personal?'개인':mine(e)?e.category:leadName} · ${e.title}`])}
     L.sort((a,b)=>a[0]-b[0]);notify(`오늘의 일정 알림 (${now.getMonth()+1}/${now.getDate()} ${WD[now.getDay()]})`,L.length?L.map(x=>x[1]).join('\n'):'오늘 알릴 일정이 없습니다.')}
-  for(const e of events){if(!mine(e)||e.personal||!e.time||e.date!==t)continue;const[h,m]=e.time.split(':').map(Number),at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m);
+  /* 일정마다 직접 정한 시각 (개인·팀 일정도 가능). 그 시각에 탭이 닫혀 있었으면 30분 안에 열었을 때 알림 */
+  for(const e of events){if(!Array.isArray(e.pops)||!onDay(e,t))continue;const ck=x=>{const[h,m]=x.split(':').map(Number);return new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m)},at=e.time&&e.date===t?ck(e.time):null;
+    for(const p of e.pops){let f,u;if(popHM(p)){f=ck(p);u=new Date(+f+18e5)}else if(/^-\d+$/.test(p)&&at){f=new Date(at-(-p)*6e4);u=+p?at:new Date(+at+18e5)}else continue;
+      if(now>=f&&now<u&&once(`pop|${e.id}|${t}|${e.time||''}|${p}`)){const lf=at?Math.ceil((at-now)/6e4):0;notify((lf>0&&p[0]==='-'?lf+'분 뒤: ':'')+(mine(e)?'':(isLead(e)?leadName:e.who)+' ')+e.title,(at?e.time:p+' 알림')+' · '+(e.personal?'개인':e.category))}}}
+  for(const e of events){if(Array.isArray(e.pops)||!mine(e)||e.personal||!e.time||e.date!==t)continue;const[h,m]=e.time.split(':').map(Number),at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m);
     for(const b of(e.category==='휴가'?al.vac:al.work)){if(now>=new Date(at-b*6e4)&&now<at&&once(`pre|${e.id}|${t}|${e.time}|${b}`))notify(`${Math.max(1,Math.round((at-now)/6e4))}분 뒤: ${e.title}`,`${e.time} · ${e.category}`)}}
 }
 setInterval(alarmTick,30*1000);
